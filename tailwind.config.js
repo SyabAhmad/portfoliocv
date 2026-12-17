@@ -28,6 +28,11 @@ module.exports = {
           light: "#252550",
           lighter: "#2d2d60",
         },
+        doodle: {
+          blue: "#49B6E5",
+          ink: "#263D5B",
+          paper: "#FFFFFF",
+        },
       },
       backgroundImage: {
         "main-gradient": "linear-gradient(135deg, #6366f1 0%, #a21caf 100%)",

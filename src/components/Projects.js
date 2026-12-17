@@ -6,6 +6,7 @@ import {
 } from "react-icons/fa";
 import { motion, AnimatePresence } from "framer-motion";
 import SEO from "./SEO";
+import { DoodleUnderline } from "./Doodle";
 
 let projects = [];
 try {
@@ -70,9 +71,10 @@ const Projects = () => {
             <p className="text-sm font-medium text-stone-400 mb-3 font-handwriting tracking-widest uppercase">
               Portfolio
             </p>
-            <h1 className="text-4xl sm:text-5xl md:text-6xl font-bold text-stone-900 font-heading mb-3">
+            <h1 className="text-4xl sm:text-5xl md:text-6xl font-bold text-stone-900 font-heading mb-2">
               Things I've built.
             </h1>
+            <DoodleUnderline className="w-44 h-3 text-[#49B6E5] mb-3" />
             <p className="text-stone-500 text-lg max-w-xl font-handwriting">
               {validProjects.length} projects across AI, web development, and mobile — client work, personal products, and open source.
             </p>
@@ -106,7 +108,7 @@ const Projects = () => {
                 <button
                   key={tab.key}
                   onClick={() => { setSelectedType(tab.key); setSelectedCategory("All"); setShowAllProjects(false); }}
-                  className={`px-4 py-2 rounded-lg text-sm font-medium font-handwriting ${
+                  className={`px-4 py-2 doodle-pill text-sm font-medium font-handwriting ${
                     selectedType === tab.key
                       ? "bg-stone-900 text-stone-50"
                       : "bg-white border border-stone-200 text-stone-500"
@@ -124,7 +126,7 @@ const Projects = () => {
                 <button
                   key={category}
                   onClick={() => { setSelectedCategory(category); setShowAllProjects(false); }}
-                  className={`px-3 py-1.5 rounded-lg text-xs font-medium font-handwriting ${
+                  className={`px-3 py-1.5 doodle-pill text-xs font-medium font-handwriting ${
                     selectedCategory === category
                       ? "bg-stone-800 text-stone-50"
                       : "bg-stone-100 text-stone-500"
@@ -155,7 +157,7 @@ const Projects = () => {
                     viewport={{ once: true }}
                     transition={{ delay: index * 0.03 }}
                     onClick={() => setSelectedProject(project)}
-                    className="bg-white border border-stone-200 rounded-xl p-5 sm:p-6 cursor-pointer"
+                    className="bg-white doodle-border doodle-shadow-sm-blue p-5 sm:p-6 cursor-pointer hover:border-[#49b6e5] transition-colors"
                   >
                     <div className="flex flex-col sm:flex-row sm:items-start gap-4">
                       <div className="flex-1 min-w-0">
@@ -164,12 +166,12 @@ const Projects = () => {
                             {project.title}
                           </h3>
                           {project.projectType === "client-demo" && (
-                            <span className="px-2 py-0.5 bg-green-50 text-green-700 text-[10px] font-bold rounded-full font-handwriting flex-shrink-0">
+                            <span className="px-2 py-0.5 bg-green-50 text-green-700 text-[10px] font-bold doodle-pill font-handwriting flex-shrink-0">
                               CLIENT
                             </span>
                           )}
                           {project.projectType === "portfolio" && (
-                            <span className="px-2 py-0.5 bg-blue-50 text-blue-700 text-[10px] font-bold rounded-full font-handwriting flex-shrink-0">
+                            <span className="px-2 py-0.5 bg-blue-50 text-blue-700 text-[10px] font-bold doodle-pill font-handwriting flex-shrink-0">
                               PORTFOLIO
                             </span>
                           )}
@@ -179,12 +181,12 @@ const Projects = () => {
                         </p>
                         <div className="flex flex-wrap gap-1.5">
                           {project.techStack && project.techStack.split(", ").slice(0, 5).map((tech, idx) => (
-                            <span key={idx} className="px-2.5 py-1 bg-stone-100 text-stone-600 text-xs rounded-full font-handwriting">
+                            <span key={idx} className="px-2.5 py-1 bg-stone-100 text-stone-600 text-xs doodle-pill font-handwriting">
                               {tech.trim()}
                             </span>
                           ))}
                           {project.techStack && project.techStack.split(", ").length > 5 && (
-                            <span className="px-2.5 py-1 bg-stone-100 text-stone-400 text-xs rounded-full font-handwriting">
+                            <span className="px-2.5 py-1 bg-stone-100 text-stone-400 text-xs doodle-pill font-handwriting">
                               +{project.techStack.split(", ").length - 5} more
                             </span>
                           )}
@@ -204,7 +206,7 @@ const Projects = () => {
                 <div className="text-center mt-10">
                   <button
                     onClick={() => setShowAllProjects(!showAllProjects)}
-                    className="px-8 py-3 bg-white border border-stone-200 text-stone-600 font-semibold rounded-lg font-handwriting"
+                    className="px-8 py-3 bg-white doodle-border-sm doodle-shadow-sm text-stone-600 font-semibold doodle-pill font-handwriting"
                   >
                     {showAllProjects ? "Show Less" : `View All ${filteredProjects.length} Projects`}
                   </button>
@@ -233,7 +235,7 @@ const Projects = () => {
               exit={{ opacity: 0, y: 40, scale: 0.95 }}
               transition={{ duration: 0.3 }}
               onClick={(e) => e.stopPropagation()}
-              className="relative w-full max-w-3xl max-h-[85vh] bg-white rounded-xl shadow-2xl overflow-hidden flex flex-col"
+              className="relative w-full max-w-3xl max-h-[85vh] bg-white doodle-border shadow-2xl overflow-hidden flex flex-col"
             >
               {/* Header */}
               <div className="p-6 border-b border-stone-100">
@@ -241,12 +243,12 @@ const Projects = () => {
                   <div>
                     <div className="flex items-center gap-2 mb-2">
                       {selectedProject.category && (
-                        <span className="px-2.5 py-0.5 bg-stone-100 text-stone-600 text-xs rounded-full font-handwriting">
+                        <span className="px-2.5 py-0.5 bg-stone-100 text-stone-600 text-xs doodle-pill font-handwriting">
                           {selectedProject.category}
                         </span>
                       )}
                       {selectedProject.projectType === "client-demo" && (
-                        <span className="px-2.5 py-0.5 bg-green-50 text-green-700 text-xs rounded-full font-handwriting">
+                        <span className="px-2.5 py-0.5 bg-green-50 text-green-700 text-xs doodle-pill font-handwriting">
                           Client Work
                         </span>
                       )}
@@ -300,7 +302,7 @@ const Projects = () => {
                     <h4 className="text-xs font-bold text-stone-400 uppercase tracking-wider mb-2 font-handwriting">Tech Stack</h4>
                     <div className="flex flex-wrap gap-1.5">
                       {selectedProject.techStack.split(", ").map((tech, idx) => (
-                        <span key={idx} className="px-2.5 py-1 bg-stone-100 text-stone-600 text-xs rounded-full font-handwriting">
+                        <span key={idx} className="px-2.5 py-1 bg-stone-100 text-stone-600 text-xs doodle-pill font-handwriting">
                           {tech.trim()}
                         </span>
                       ))}
@@ -314,7 +316,7 @@ const Projects = () => {
                     <h4 className="text-xs font-bold text-stone-400 uppercase tracking-wider mb-2 font-handwriting">Skills Used</h4>
                     <div className="flex flex-wrap gap-1.5">
                       {selectedProject.skills.split(", ").map((skill, idx) => (
-                        <span key={idx} className="px-2.5 py-1 bg-stone-100 text-stone-600 text-xs rounded-full font-handwriting">
+                        <span key={idx} className="px-2.5 py-1 bg-stone-100 text-stone-600 text-xs doodle-pill font-handwriting">
                           {skill.trim()}
                         </span>
                       ))}
@@ -331,7 +333,7 @@ const Projects = () => {
                     href={link.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-center gap-2 px-5 py-2.5 bg-stone-900 text-stone-50 font-bold rounded-lg font-handwriting text-sm"
+                    className="flex items-center gap-2 px-5 py-2.5 bg-stone-900 text-stone-50 font-bold doodle-pill font-handwriting text-sm"
                   >
                     <FaExternalLinkAlt size={12} /> {link.label}
                   </a>
@@ -341,7 +343,7 @@ const Projects = () => {
                     href={selectedProject.liveUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-center gap-2 px-5 py-2.5 bg-stone-900 text-stone-50 font-bold rounded-lg font-handwriting text-sm"
+                    className="flex items-center gap-2 px-5 py-2.5 bg-stone-900 text-stone-50 font-bold doodle-pill font-handwriting text-sm"
                   >
                     <FaExternalLinkAlt size={12} /> Live Demo
                   </a>
@@ -351,7 +353,7 @@ const Projects = () => {
                     href={selectedProject.githubUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-center gap-2 px-5 py-2.5 border border-stone-300 text-stone-600 font-bold rounded-lg font-handwriting text-sm"
+                    className="flex items-center gap-2 px-5 py-2.5 border border-stone-300 text-stone-600 font-bold doodle-pill font-handwriting text-sm"
                   >
                     <FaGithub size={14} /> GitHub
                   </a>

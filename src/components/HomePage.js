@@ -5,6 +5,7 @@ import CTASection from "./CTASection";
 import MoneyAnimation from "./MoneyAnimation";
 import GitistaCard, { GitistaBadge } from "./GitistaRank";
 import recommendations from "../data/recommendationsData";
+import { DoodleBirds, DoodleCircle, DoodleCloud, DoodleGrass, DoodleKite, DoodlePaperPlane, DoodleRainbow, DoodleStar, DoodleSun, DoodleUnderline, Squiggle } from "./Doodle";
 
 let allProjects = [];
 try {
@@ -44,7 +45,7 @@ const TestimonialCard = ({ rec }) => (
     initial={{ opacity: 0, y: 20 }}
     whileInView={{ opacity: 1, y: 0 }}
     viewport={{ once: true }}
-    className="bg-white border border-stone-200 rounded-lg p-6 flex flex-col h-full"
+    className="bg-white doodle-border doodle-shadow-sm-blue p-6 flex flex-col h-full"
   >
     <p className="text-stone-500 font-handwriting text-sm leading-relaxed mb-6 flex-1">
       "{rec.text}"
@@ -122,8 +123,20 @@ const HomePage = () => {
       <div className="min-h-screen bg-stone-50">
 
         {/* Hero */}
-        <section className="pt-20 pb-16 px-4 sm:px-6 lg:px-8">
-          <div className="max-w-4xl mx-auto">
+        <section className="relative pt-20 pb-16 px-4 sm:px-6 lg:px-8">
+          {/* Doodle sky: sun, rainbow, clouds, kite, birds, plane, stars and grass */}
+          <DoodleSun className="pointer-events-none absolute right-6 top-6 hidden md:block w-14 h-14 text-amber-400" />
+          <DoodleRainbow className="pointer-events-none absolute right-4 bottom-14 hidden xl:block w-72 h-36 text-[#49B6E5] opacity-25" />
+          <DoodleCloud className="pointer-events-none absolute right-24 top-24 hidden lg:block w-24 h-12 text-[#49B6E5]" />
+          <DoodleCloud className="pointer-events-none absolute left-4 top-2 hidden md:block w-16 h-8 text-[#49B6E5] opacity-70" />
+          <DoodlePaperPlane className="pointer-events-none absolute right-1/3 top-8 hidden lg:block w-16 h-12 text-[#263D5B] opacity-50" />
+          <DoodleKite className="pointer-events-none absolute left-6 top-52 hidden xl:block w-14 h-28 text-[#49B6E5]" />
+          <DoodleBirds className="pointer-events-none absolute left-10 top-12 hidden md:block w-20 h-8 text-[#263D5B] opacity-60" />
+          <DoodleStar className="pointer-events-none absolute right-1/2 top-5 hidden md:block w-4 h-4 text-[#49B6E5] opacity-70 animate-pulse" />
+          <DoodleStar className="pointer-events-none absolute right-10 bottom-10 hidden xl:block w-5 h-5 text-[#49B6E5] opacity-80 animate-pulse [animation-delay:1.2s]" />
+          <DoodleStar className="pointer-events-none absolute left-1/3 top-4 hidden md:block w-3 h-3 text-[#49B6E5] opacity-70" />
+          <DoodleGrass className="pointer-events-none absolute inset-x-0 bottom-0 w-full h-12 sm:h-16 text-[#263D5B] opacity-30" />
+          <div className="relative max-w-4xl mx-auto">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
@@ -141,11 +154,19 @@ const HomePage = () => {
               </span>
               </div>
 
+              <Squiggle className="w-24 h-3 mb-3 text-[#49B6E5]" />
               <h1 className="text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-bold text-stone-900 leading-[0.95] font-heading mb-6">
-                I don&apos;t just write code.<br />
-              <span className="inline-block mt-3 px-4 sm:px-6 py-1 sm:py-2 bg-[#1c1c1c] rounded-xl font-bebas font-normal lowercase tracking-tight leading-none text-[#FF4D00]">
-                i ship products.
-              </span>
+                <span className="relative inline-block">
+                  I don&apos;t just write code.
+                  <DoodleUnderline className="absolute -bottom-2 left-0 w-full h-3 sm:h-4 text-[#49B6E5]" />
+                </span>
+                <br />
+                <span className="relative inline-block mt-3">
+                  <span className="inline-block px-4 sm:px-6 py-1 sm:py-2 bg-[#1c1c1c] rounded-xl font-bebas font-normal lowercase tracking-tight leading-none text-[#FF4D00]">
+                    i ship products.
+                  </span>
+                  <DoodleCircle className="pointer-events-none absolute -inset-x-3 -inset-y-2 w-[calc(100%+24px)] h-[calc(100%+16px)] text-[#49B6E5]" />
+                </span>
               </h1>
 
               <div className="mb-8">
@@ -161,13 +182,13 @@ const HomePage = () => {
                   href="https://calendly.com/syedsyab/new-meeting"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="px-8 py-4 bg-stone-900 text-stone-50 font-bold rounded-lg text-lg font-heading shadow-lg inline-block"
+                  className="px-8 py-4 bg-stone-900 text-stone-50 font-bold doodle-pill doodle-shadow-blue text-lg font-heading inline-block hover:translate-x-0.5 hover:translate-y-0.5 hover:shadow-none transition-all"
                 >
                   Let's Talk →
                 </a>
                 <a
                   href="/projects"
-                  className="px-8 py-4 border-2 border-stone-300 text-stone-600 font-bold rounded-lg text-lg font-heading inline-block"
+                  className="px-8 py-4 border-2 border-[#263d5b] text-[#263d5b] font-bold doodle-pill doodle-shadow-sm text-lg font-heading inline-block hover:translate-x-0.5 hover:translate-y-0.5 hover:shadow-none transition-all"
                 >
                   See What I've Built
                 </a>
@@ -190,10 +211,11 @@ const HomePage = () => {
                   <p className="text-sm font-medium text-stone-400 mb-4 font-handwriting tracking-widest uppercase">
                     What I Do
                   </p>
-                  <h2 className="text-3xl sm:text-4xl font-bold text-stone-900 font-heading mb-4">
+                  <h2 className="text-3xl sm:text-4xl font-bold text-stone-900 font-heading mb-2">
                     Here's how I turn<br />
                     ideas into revenue.
                   </h2>
+                  <DoodleUnderline className="w-44 h-3 text-[#49B6E5] mb-4" />
                 </div>
                 <MoneyAnimation />
               </div>
@@ -247,7 +269,7 @@ const HomePage = () => {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ delay: i * 0.08 }}
-                  className="bg-stone-50 border border-stone-200 rounded-lg p-6 hover:border-stone-300 transition-colors"
+                  className="bg-white doodle-border doodle-shadow-sm-blue p-6 hover:border-[#49b6e5] transition-colors"
                 >
                   <div className="flex items-center justify-between mb-4">
                     <span className="text-2xl text-stone-400">{item.icon}</span>
@@ -290,12 +312,14 @@ const HomePage = () => {
                   {item.link ? (
                     <a href={item.link} target="_blank" rel="noopener noreferrer" title="View live leaderboard on Gitista (last checked 21 Sep 2026 — ranks update live)">
                       <span className="text-5xl sm:text-6xl font-bold text-stone-900 font-heading hover:text-stone-600 transition-colors">{item.value}</span>
+                      <DoodleUnderline className="w-12 h-2 text-[#49B6E5]" />
                       <p className="text-stone-900 font-handwriting font-semibold mt-1">{item.label}</p>
                       <p className="text-stone-400 font-handwriting text-sm underline">{item.sublabel}</p>
                     </a>
                   ) : (
                     <>
                       <span className="text-5xl sm:text-6xl font-bold text-stone-900 font-heading">{item.value}</span>
+                      <DoodleUnderline className="w-12 h-2 text-[#49B6E5]" />
                       <p className="text-stone-900 font-handwriting font-semibold mt-1">{item.label}</p>
                       <p className="text-stone-400 font-handwriting text-sm">{item.sublabel}</p>
                     </>
@@ -325,9 +349,10 @@ const HomePage = () => {
               <p className="text-sm font-medium text-stone-400 mb-4 font-handwriting tracking-widest uppercase">
                 Testimonials
               </p>
-              <h2 className="text-3xl sm:text-4xl font-bold text-stone-900 font-heading mb-4">
+              <h2 className="text-3xl sm:text-4xl font-bold text-stone-900 font-heading mb-2">
                 What people say about working with me.
               </h2>
+              <DoodleUnderline className="w-56 h-3 text-[#49B6E5] mb-4" />
               <p className="text-stone-500 font-handwriting max-w-xl">
                 Real recommendations from LinkedIn. People I've worked with, learned from, or built products for.
               </p>
@@ -349,7 +374,7 @@ const HomePage = () => {
                 href="https://www.linkedin.com/in/syedsyab/details/recommendations/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-6 py-3 bg-stone-900 text-stone-50 font-bold rounded-lg font-handwriting hover:bg-stone-800 transition-colors"
+                className="inline-flex items-center gap-2 px-6 py-3 bg-stone-900 text-stone-50 font-bold doodle-pill doodle-shadow-blue font-handwriting hover:translate-x-0.5 hover:translate-y-0.5 hover:shadow-none transition-all"
               >
                 View All on LinkedIn →
               </a>
@@ -398,10 +423,11 @@ const HomePage = () => {
               <p className="text-sm font-medium text-stone-400 mb-4 font-handwriting tracking-widest uppercase">
                 Why Founders Hire Me
               </p>
-              <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-stone-900 font-heading leading-tight mb-8">
+              <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-stone-900 font-heading leading-tight mb-2">
                 You need a technical co-founder<br />
                 without giving up equity.
               </h2>
+              <DoodleUnderline className="w-60 h-3 text-[#49B6E5] mb-8" />
             </motion.div>
 
             <div className="space-y-6">
@@ -429,7 +455,7 @@ const HomePage = () => {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ delay: i * 0.1 }}
-                  className="bg-white border border-stone-200 rounded-lg p-6 sm:p-8"
+                  className="bg-white doodle-border doodle-shadow-sm p-6 sm:p-8"
                 >
                   <p className="text-stone-900 font-bold font-heading text-lg mb-2">
                     {item.question}
@@ -458,6 +484,7 @@ const HomePage = () => {
               <h2 className="text-3xl sm:text-4xl font-bold text-stone-900 font-heading">
                 Real projects. Real results.
               </h2>
+              <DoodleUnderline className="w-48 h-3 mt-2 text-[#49B6E5]" />
             </motion.div>
 
             <div className="space-y-8">
@@ -484,7 +511,7 @@ const HomePage = () => {
                     </p>
                     <div className="flex flex-wrap gap-2">
                       {project.techStack && project.techStack.split(", ").slice(0, 4).map((tag, j) => (
-                        <span key={j} className="px-3 py-1 bg-stone-100 text-stone-600 text-xs rounded-full font-handwriting">
+                        <span key={j} className="px-3 py-1 bg-stone-100 text-stone-600 text-xs doodle-pill font-handwriting">
                           {tag}
                         </span>
                       ))}
@@ -507,9 +534,10 @@ const HomePage = () => {
             <div className="mt-10">
               <a
                 href="/projects"
-                className="text-stone-900 font-bold font-heading inline-block"
+                className="relative text-stone-900 font-bold font-heading inline-block"
               >
                 See all {allProjects.length} projects →
+                <DoodleUnderline className="absolute -bottom-1.5 left-0 w-full h-2 text-[#49B6E5]" />
               </a>
             </div>
           </div>
@@ -527,9 +555,10 @@ const HomePage = () => {
               <p className="text-sm font-medium text-stone-400 mb-4 font-handwriting tracking-widest uppercase">
                 Tech Stack
               </p>
-              <h2 className="text-3xl sm:text-4xl font-bold text-stone-900 font-heading mb-4">
+              <h2 className="text-3xl sm:text-4xl font-bold text-stone-900 font-heading mb-2">
                 The tools that ship products.
               </h2>
+              <DoodleUnderline className="w-48 h-3 text-[#49B6E5] mb-4" />
               <p className="text-stone-500 font-handwriting max-w-xl">
                 Not a resume list. These are the tools I reach for when building real products that make money.
               </p>
@@ -548,7 +577,7 @@ const HomePage = () => {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ delay: i * 0.03 }}
-                  className="bg-white border border-stone-200 rounded-lg px-4 py-3 text-center"
+                  className="bg-white doodle-border-sm doodle-shadow-sm px-4 py-3 text-center"
                 >
                   <span className="text-sm font-medium text-stone-700 font-handwriting">
                     {tech}
@@ -571,9 +600,10 @@ const HomePage = () => {
               <p className="text-sm font-medium text-stone-400 mb-4 font-handwriting tracking-widest uppercase">
                 Open Source
               </p>
-              <h2 className="text-3xl sm:text-4xl font-bold text-stone-900 font-heading mb-4">
+              <h2 className="text-3xl sm:text-4xl font-bold text-stone-900 font-heading mb-2">
                 My team builds AI from scratch.
               </h2>
+              <DoodleUnderline className="w-52 h-3 text-[#49B6E5] mb-4" />
               <p className="text-stone-500 font-handwriting max-w-xl">
                 MenteE is our open-source research lab. We train embedding models from zero — no pretrained weights, no shortcuts. Everything is public, reproducible, and honest.
               </p>
@@ -585,7 +615,7 @@ const HomePage = () => {
                 initial={{ opacity: 0, y: 15 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                className="bg-white border border-stone-200 rounded-lg p-8"
+                className="bg-white doodle-border doodle-shadow-sm-blue p-8"
               >
                 <p className="text-xs font-medium text-stone-400 font-handwriting tracking-wider uppercase mb-3">
                   Research Lab
@@ -598,7 +628,7 @@ const HomePage = () => {
                 </p>
                 <div className="flex flex-wrap gap-2 mb-6">
                   {["Python", "PyTorch", "Transformers", "Apache 2.0"].map((tag, i) => (
-                    <span key={i} className="px-3 py-1 bg-stone-100 text-stone-600 text-xs rounded-full font-handwriting">
+                    <span key={i} className="px-3 py-1 bg-stone-100 text-stone-600 text-xs doodle-pill font-handwriting">
                       {tag}
                     </span>
                   ))}
@@ -629,7 +659,7 @@ const HomePage = () => {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: 0.1 }}
-                className="bg-white border border-stone-200 rounded-lg p-8"
+                className="bg-white doodle-border doodle-shadow-sm-blue p-8"
               >
                 <p className="text-xs font-medium text-stone-400 font-handwriting tracking-wider uppercase mb-3">
                   Why It Matters
@@ -671,7 +701,7 @@ const HomePage = () => {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: 0.2 }}
-                className="bg-white border border-stone-200 rounded-lg p-8"
+                className="bg-white doodle-border doodle-shadow-sm-blue p-8"
               >
                 <p className="text-xs font-medium text-stone-400 font-handwriting tracking-wider uppercase mb-3">
                   Publication
@@ -684,7 +714,7 @@ const HomePage = () => {
                 </p>
                 <div className="flex flex-wrap gap-2 mb-6">
                   {["Arabic", "English", "Urdu", "Knowledge Distillation", "From Scratch"].map((tag, i) => (
-                    <span key={i} className="px-3 py-1 bg-stone-100 text-stone-600 text-xs rounded-full font-handwriting">
+                    <span key={i} className="px-3 py-1 bg-stone-100 text-stone-600 text-xs doodle-pill font-handwriting">
                       {tag}
                     </span>
                   ))}
@@ -715,13 +745,13 @@ const HomePage = () => {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: 0.3 }}
-                className="bg-white border border-stone-200 rounded-lg p-8 md:col-span-3"
+                className="bg-white doodle-border doodle-shadow-sm-blue p-8 md:col-span-3"
               >
                 <div className="flex flex-wrap items-center gap-3 mb-3">
                   <p className="text-xs font-medium text-stone-400 font-handwriting tracking-wider uppercase">
                     New Preprint
                   </p>
-                  <span className="px-2 py-0.5 bg-emerald-50 text-emerald-700 text-xs rounded-full font-handwriting">
+                  <span className="px-2 py-0.5 bg-emerald-50 text-emerald-700 text-xs doodle-pill font-handwriting">
                     November 2026
                   </span>
                 </div>
@@ -733,7 +763,7 @@ const HomePage = () => {
                 </p>
                 <div className="flex flex-wrap gap-2 mb-6">
                   {["Adaptive Computation", "System 1 / System 2", "Episodic Memory", "Routing", "NumPy"].map((tag, i) => (
-                    <span key={i} className="px-3 py-1 bg-stone-100 text-stone-600 text-xs rounded-full font-handwriting">
+                    <span key={i} className="px-3 py-1 bg-stone-100 text-stone-600 text-xs doodle-pill font-handwriting">
                       {tag}
                     </span>
                   ))}
@@ -773,15 +803,17 @@ const HomePage = () => {
               <p className="text-sm font-medium text-stone-400 mb-4 font-handwriting tracking-widest uppercase">
                 FAQ
               </p>
-              <h2 className="text-3xl sm:text-4xl font-bold text-stone-900 font-heading mb-4">
+              <h2 className="text-3xl sm:text-4xl font-bold text-stone-900 font-heading mb-2">
                 Questions founders ask me.
               </h2>
+              <DoodleUnderline className="w-52 h-3 text-[#49B6E5] mb-4" />
               <p className="text-stone-500 font-handwriting">
                 Honest answers. No sales fluff.
               </p>
             </motion.div>
 
-            <div className="bg-white border border-stone-200 rounded-lg px-6">
+            <div className="relative bg-white doodle-border doodle-shadow-sm px-6">
+              <div className="doodle-tape" aria-hidden="true" />
               {FAQ_DATA.map((item, index) => (
                 <FAQItem
                   key={index}

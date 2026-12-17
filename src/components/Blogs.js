@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import SEO from "./SEO";
 import blogs from "../data/blogsData";
+import { DoodleUnderline } from "./Doodle";
 
 const Blogs = () => {
   return (
@@ -24,9 +25,10 @@ const Blogs = () => {
             <p className="text-sm font-medium text-stone-400 mb-3 font-handwriting tracking-widest uppercase">
               Engineering Notes
             </p>
-            <h1 className="text-4xl sm:text-5xl md:text-6xl font-bold text-stone-900 font-heading mb-3">
+            <h1 className="text-4xl sm:text-5xl md:text-6xl font-bold text-stone-900 font-heading mb-2">
               Notes.
             </h1>
+            <DoodleUnderline className="w-28 h-3 text-[#49B6E5] mb-3" />
             <p className="text-stone-500 text-lg max-w-xl font-handwriting">
               Real problems, experiments, failures, and lessons from building AI/ML and production software. {blogs.length} notes so far.
             </p>
@@ -40,7 +42,7 @@ const Blogs = () => {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: index * 0.05 }}
-                className="bg-white border border-stone-200 rounded-xl p-5 sm:p-6 hover:border-stone-300 transition-colors"
+                className="bg-white doodle-border doodle-shadow-sm-blue p-5 sm:p-6 hover:border-[#49b6e5] transition-colors"
               >
                 <div className="flex flex-wrap items-center gap-2 mb-2">
                   <span className="text-xs text-stone-400 font-handwriting">{post.date}</span>
@@ -70,7 +72,7 @@ const Blogs = () => {
                 <div className="flex items-center justify-between flex-wrap gap-2">
                   <div className="flex flex-wrap gap-2">
                     {post.tags.map((tag, j) => (
-                      <span key={j} className="px-3 py-1 bg-stone-100 text-stone-600 text-xs rounded-full font-handwriting">
+                      <span key={j} className="px-3 py-1 bg-stone-100 text-stone-600 text-xs doodle-pill font-handwriting">
                         {tag}
                       </span>
                     ))}

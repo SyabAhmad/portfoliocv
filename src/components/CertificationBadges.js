@@ -41,7 +41,7 @@ const CertificationBadges = ({ certifications, maxItems = 12, showCategory = tru
  onClick={() => setSelectedBadge(cert)}
  >
  {/* Badge Image */}
- <div className="relative w-full aspect-square rounded-lg overflow-hidden bg-slate-800 border border-slate-700/50 p-1">
+ <div className="relative w-full aspect-square doodle-border-blue overflow-hidden bg-slate-800 p-1">
  <img
  src={cert.badge}
  alt={cert.title}
@@ -70,7 +70,7 @@ const CertificationBadges = ({ certifications, maxItems = 12, showCategory = tru
  </p>
  <p className="text-xs text-cyan-400 mb-1">{cert.issuer}</p>
  {showCategory && cert.category && (
- <span className="inline-block px-2 py-0.5 bg-cyan-500/30 border border-cyan-500/50 rounded-full text-xs text-cyan-200">
+ <span className="inline-block px-2 py-0.5 bg-cyan-500/30 border border-cyan-500/50 doodle-pill text-xs text-cyan-200">
  {cert.category}
  </span>
  )}
@@ -95,7 +95,7 @@ const CertificationBadges = ({ certifications, maxItems = 12, showCategory = tru
  animate={{ opacity: 1 }}
  >
  <motion.div
- className="bg-slate-900 border border-slate-700 rounded-2xl max-w-2xl w-full overflow-hidden shadow-2xl"
+ className="bg-slate-900 doodle-border-blue max-w-2xl w-full overflow-hidden shadow-2xl"
  onClick={(e) => e.stopPropagation()}
  initial={{ scale: 0.9, opacity: 0 }}
  animate={{ scale: 1, opacity: 1 }}
@@ -136,7 +136,7 @@ const CertificationBadges = ({ certifications, maxItems = 12, showCategory = tru
 
  {selectedBadge.category && (
  <div className="mb-4">
- <span className="inline-block px-3 py-1 bg-cyan-500/20 border border-cyan-500/40 rounded-full text-sm text-cyan-300 font-medium">
+ <span className="inline-block px-3 py-1 bg-cyan-500/20 border border-cyan-500/40 doodle-pill text-sm text-cyan-300 font-medium">
  {selectedBadge.category}
  </span>
  </div>

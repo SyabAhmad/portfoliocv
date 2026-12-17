@@ -76,6 +76,16 @@ const SimpleChatbot = () => {
     <>
       {/* Desktop: Moon button / expanded input */}
       <div className="fixed right-5 bottom-5 z-40 hidden sm:block">
+        {!isOpen && (
+          <div className="absolute right-14 bottom-1 flex items-end -rotate-1">
+            <div className="bg-white doodle-border-sm doodle-shadow-sm px-3 py-1.5">
+              <span className="text-xs text-stone-600 font-handwriting whitespace-nowrap">ask me anything</span>
+            </div>
+            <svg className="w-4 h-5 text-[#263d5b] -ml-1.5 mb-0.5" viewBox="0 0 16 20" fill="none" aria-hidden="true">
+              <path d="M2 2c6 2 10 8 12 16" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+            </svg>
+          </div>
+        )}
         <AnimatePresence mode="wait">
           {!isOpen ? (
             /* Collapsed: Moon button */
