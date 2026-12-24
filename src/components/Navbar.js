@@ -2,7 +2,6 @@ import React, { useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { useTheme } from "../context/ThemeContext";
 import { FaGithub, FaLinkedin, FaSun, FaMoon } from "react-icons/fa";
-import { DoodleStar, Squiggle } from "./Doodle";
 
 const Navbar = () => {
  const location = useLocation();
@@ -25,11 +24,9 @@ const Navbar = () => {
  {/* Logo/Brand */}
  <Link
  to="/"
- className="relative inline-flex items-end gap-1.5 text-xl font-bold text-stone-900 font-bebas"
+ className="text-xl font-bold text-stone-900 font-bebas"
  >
  Syed Syab
- <DoodleStar className="w-3.5 h-3.5 mb-1 text-[#49B6E5]" />
- <Squiggle className="absolute -bottom-1 left-0 w-full h-2 text-[#49B6E5]" />
  </Link>
 
  {/* Desktop Navigation */}

@@ -1,7 +1,6 @@
 import React from "react";
 import { motion } from "framer-motion";
 import { FaCode, FaServer, FaCloud, FaTools } from "react-icons/fa";
-import { DoodleUnderline } from "./Doodle";
 
 const rotations = [-3, 2, -1.5, 3, -2, 1.5, -2.5];
 const pinColors = ["bg-rose-700", "bg-stone-1000", "bg-gray-600", "bg-rose-700", "bg-gray-400", "bg-stone-1000", "bg-rose-700"];
@@ -51,12 +50,11 @@ const Skills = () => {
  initial={{ opacity: 0, y: 20 }}
  whileInView={{ opacity: 1, y: 0 }}
  viewport={{ once: true }}
- className="text-3xl md:text-4xl font-bold text-center text-stone-900 font-heading"
+ className="text-3xl md:text-4xl font-bold text-center text-stone-900 mb-12 font-heading"
  style={{ transform: "rotate(-1deg)" }}
  >
  Technical Skills
  </motion.h2>
- <DoodleUnderline className="mx-auto block w-40 h-3 text-[#49B6E5] mt-2 mb-10" />
 
  <div className="max-w-5xl mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-5">
  {skillCategories.map((category, catIndex) => {
@@ -71,7 +69,7 @@ const Skills = () => {
  viewport={{ once: true }}
  transition={{ delay: catIndex * 0.08, duration: 0.5 }}
  whileHover={{ scale: 1.04, rotate: 0 }}
- className="relative bg-stone-50 doodle-border-sm shadow-xl shadow-stone-900/5 p-5"
+ className="relative bg-stone-50 rounded-sm shadow-xl shadow-stone-900/5 p-5 border border-stone-200"
  style={{ transform: `rotate(${rot}deg)` }}
  >
  {/* Tape strip */}
@@ -98,7 +96,7 @@ const Skills = () => {
  {category.skills.map((skill, skillIndex) => (
  <span
  key={skillIndex}
- className="px-2.5 py-1 bg-stone-100 border border-stone-200 doodle-pill text-xs text-stone-700 font-handwriting"
+ className="px-2.5 py-1 bg-stone-100 border border-stone-200 rounded-full text-xs text-stone-700 font-handwriting"
  >
  {skill}
  </span>
