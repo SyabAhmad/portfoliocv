@@ -85,7 +85,7 @@ const HomePage = () => {
                 <img
                   src="me.png"
                   alt="Syed Syab Ahmad"
-                  className="w-48 h-16 sm:w-64 sm:h-20 rounded-lg object-cover border border-stone-200 shadow-sm"
+                  className="w-12 h-12 rounded-lg object-cover border border-stone-200 shadow-sm"
                   onError={(e) => { e.target.style.display = "none"; }}
                 />
 <span className="px-3 py-1 bg-[#1c1c1c] rounded-none font-bebas font-normal lowercase tracking-tight leading-none text-[#FF4D00]">
