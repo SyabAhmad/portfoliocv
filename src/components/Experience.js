@@ -23,11 +23,14 @@ const experienceData = [
   },
   {
     id: 14,
-    role: "Full Stack Web Developer & ML/AI Engineer",
-    company: "Freelance",
+    role: "Founder & Full Stack Web Developer",
+    company: "MenteE",
     period: "Nov 2023 - Present",
-    description: "Building Next GEN AI, working for clients on web development and AI projects using modern technologies.",
+    type: "Founder",
+    location: "Riyadh, Saudi Arabia",
+    description: "Founder of MenteE (menteeai.org) — building Next GEN AI, open-source embedding models, and AI-powered products. Leading research on multilingual text embeddings trained from scratch. Working with clients on web development and AI projects using modern technologies.",
     current: true,
+    website: "https://menteeai.org",
   },
   {
     id: 1,
@@ -35,7 +38,6 @@ const experienceData = [
     company: "BLACKBOX.AI",
     period: "Nov 2024 - Present",
     description: "Represent BLACKBOX.AI as a Student Ambassador, fostering AI education, community engagement, and promoting innovative solutions.",
-    current: true,
   },
   {
     id: 2,
@@ -238,6 +240,9 @@ const Experience = () => {
                   </div>
                   <p className="text-stone-600 font-semibold text-sm font-handwriting mb-1">
                     {exp.company}
+                    {exp.website && (
+                      <a href={exp.website} target="_blank" rel="noopener noreferrer" className="ml-2 text-stone-400 hover:text-stone-900 transition-colors text-xs">↗</a>
+                    )}
                   </p>
                   {(exp.type || exp.location) && (
                     <p className="text-stone-400 text-xs font-handwriting mb-2">
