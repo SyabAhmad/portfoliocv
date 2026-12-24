@@ -1,9 +1,9 @@
-import React, { useState } from "react";
+import React from "react";
 import { motion } from "framer-motion";
 import SEO from "./SEO";
 import CTASection from "./CTASection";
 import MoneyAnimation from "./MoneyAnimation";
-import GitistaCard, { GitistaBadge } from "./GitistaRank";
+import { GitistaBadge } from "./GitistaRank";
 import recommendations from "../data/recommendationsData";
 
 let allProjects = [];
@@ -13,30 +13,7 @@ try {
   allProjects = [];
 }
 
-const FAQ_DATA = [
-  {
-    question: "How fast can you start on a project?",
-    answer: "I can kick off within 48 hours of our call. For most projects, you'll see a working prototype within the first week. I believe in rapid delivery with regular demos so you're always in the loop.",
-  },
-  {
-    question: "What's your development process?",
-    answer: "I start with understanding your business goal, then build an MVP to validate the idea fast. From there, I iterate based on your feedback. You'll get regular updates, live demos, and access to the codebase from day one.",
-  },
-  {
-    question: "Do you work with startups only?",
-    answer: "I work with anyone who needs software built — startups, SMEs, agencies, or enterprises. Whether you're validating an idea or scaling an existing product, I adapt to your pace and requirements.",
-  },
-  {
-    question: "What if you're not satisfied with the work?",
-    answer: "I offer a probation period where if we're not a good fit, you can walk away. My goal is to build things that work and make you money — not just collect payment.",
-  },
-  {
-    question: "Do you provide post-launch support?",
-    answer: "Yes. I offer maintenance packages for ongoing support, bug fixes, and feature additions. Most clients stay with me for months or years because things just work.",
-  },
-];
-
-const FEATURED_TITLES = ["MenteE Embed Models", "Req2Ops", "StitchPoint", "AI Voice Agent", "KSA Jobs 24"];
+const FEATURED_TITLES = ["MenteE Embed Models", "Req2Ops", "AI Voice Agent"];
 const featuredProjects = FEATURED_TITLES.map(title => allProjects.find(p => p.title === title)).filter(Boolean);
 
 const TestimonialCard = ({ rec }) => (
@@ -50,7 +27,9 @@ const TestimonialCard = ({ rec }) => (
       "{rec.text}"
     </p>
       <div className="flex items-center gap-3 pt-4 border-t border-stone-100">
-      <div className="w-10 h-10 bg-stone-800 flex items-center justify-center shadow-sm" />
+      <div className="w-10 h-10 bg-stone-900 flex items-center justify-center shadow-sm rounded-full text-white font-bold text-sm font-heading">
+        {rec.recommender.charAt(0)}
+      </div>
       <div>
         <p className="font-bold text-stone-900 font-handwriting text-sm">{rec.recommender}</p>
         <p className="text-stone-500 font-handwriting text-xs">{rec.designation}</p>
@@ -59,34 +38,7 @@ const TestimonialCard = ({ rec }) => (
   </motion.div>
 );
 
-const FAQItem = ({ item, index, isOpen, toggleOpen }) => (
-  <motion.div
-    initial={{ opacity: 0, y: 10 }}
-    whileInView={{ opacity: 1, y: 0 }}
-    viewport={{ once: true }}
-    transition={{ delay: index * 0.05 }}
-    className="border-b border-stone-200 last:border-0"
-  >
-    <button
-      onClick={toggleOpen}
-      className="w-full flex items-center justify-between py-5 text-left"
-    >
-      <span className="font-bold text-stone-900 font-handwriting pr-4">{item.question}</span>
-      <span className={`flex-shrink-0 w-6 h-6 rounded-full border border-stone-300 flex items-center justify-center transition-transform ${isOpen ? "rotate-180" : ""}`}>
-        <svg className="w-3 h-3 text-stone-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
-        </svg>
-      </span>
-    </button>
-    <div className={`overflow-hidden transition-all duration-300 ${isOpen ? "max-h-96 pb-5" : "max-h-0"}`}>
-      <p className="text-stone-500 font-handwriting leading-relaxed">{item.answer}</p>
-    </div>
-  </motion.div>
-);
-
 const HomePage = () => {
-  const [openFaqIndex, setOpenFaqIndex] = useState(null);
-
   const homePageStructuredData = {
     "@context": "https://schema.org",
     "@type": "WebSite",
@@ -171,6 +123,14 @@ const HomePage = () => {
                 >
                   See What I've Built
                 </a>
+                <a
+                  href="/Syed Syab Ahmad.pdf"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="px-8 py-4 border-2 border-stone-300 text-stone-600 font-bold rounded-lg text-lg font-heading inline-block"
+                >
+                  Download Resume
+                </a>
               </div>
             </motion.div>
           </div>
@@ -222,18 +182,7 @@ const HomePage = () => {
                   icon: "◈",
                   tag: "Competitive Edge",
                 },
-                {
-                  title: "Deploy conversational AI",
-                  description: "Customer support, internal copilots, voice interfaces — trained on your data, working 24/7, no hire needed.",
-                  icon: "◎",
-                  tag: "Scale",
-                },
-                {
-                  title: "Data pipelines & analytics",
-                  description: "Your data is scattered everywhere. I build systems that ingest, process, and surface insights your team can act on.",
-                  icon: "▣",
-                  tag: "Decisions",
-                },
+
                 {
                   title: "Ship a web app or MVP",
                   description: "Landing page, full-stack app, or MVP to validate your idea. Fast, clean, deployed. Stop planning, start shipping.",
@@ -306,12 +255,6 @@ const HomePage = () => {
           </div>
         </section>
 
-        {/* Recognition - Gitista Ranking */}
-        <section className="py-16 px-4 sm:px-6 lg:px-8 bg-stone-50">
-          <div className="max-w-5xl mx-auto">
-            <GitistaCard />
-          </div>
-        </section>
 
         {/* Testimonials */}
         <section className="py-20 px-4 sm:px-6 lg:px-8 bg-stone-50">
@@ -334,7 +277,7 @@ const HomePage = () => {
             </motion.div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {recommendations.slice(0, 6).map((rec, i) => (
+              {recommendations.slice(0, 3).map((rec, i) => (
                 <TestimonialCard key={i} rec={rec} />
               ))}
             </div>
@@ -357,35 +300,6 @@ const HomePage = () => {
           </div>
         </section>
 
-        {/* Trust Signals */}
-        <section className="py-12 px-4 sm:px-6 lg:px-8 bg-white border-y border-stone-200">
-          <div className="max-w-5xl mx-auto">
-            <motion.div
-              initial={{ opacity: 0 }}
-              whileInView={{ opacity: 1 }}
-              viewport={{ once: true }}
-              className="text-center mb-8"
-            >
-              <p className="text-xs font-medium text-stone-400 font-handwriting tracking-widest uppercase">
-                Built for / Trusted by
-              </p>
-            </motion.div>
-            <div className="flex flex-wrap justify-center items-center gap-8 sm:gap-12">
-              {["MenteE AI", "DocxBox", "RecruAI", "Req2Ops", "StitchPoint", "KSA Jobs 24"].map((name, i) => (
-                <motion.span
-                  key={i}
-                  initial={{ opacity: 0 }}
-                  whileInView={{ opacity: 1 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: i * 0.05 }}
-                  className="text-lg sm:text-xl font-bold text-stone-900/30 font-heading hover:text-stone-900/50 transition-colors cursor-default"
-                >
-                  {name}
-                </motion.span>
-              ))}
-            </div>
-          </div>
-        </section>
 
         {/* The Problem I Solve */}
         <section className="py-20 px-4 sm:px-6 lg:px-8">
@@ -515,52 +429,9 @@ const HomePage = () => {
           </div>
         </section>
 
-        {/* The Stack */}
-        <section className="py-20 px-4 sm:px-6 lg:px-8">
-          <div className="max-w-4xl mx-auto">
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              className="mb-12"
-            >
-              <p className="text-sm font-medium text-stone-400 mb-4 font-handwriting tracking-widest uppercase">
-                Tech Stack
-              </p>
-              <h2 className="text-3xl sm:text-4xl font-bold text-stone-900 font-heading mb-4">
-                The tools that ship products.
-              </h2>
-              <p className="text-stone-500 font-handwriting max-w-xl">
-                Not a resume list. These are the tools I reach for when building real products that make money.
-              </p>
-            </motion.div>
 
-            <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4">
-              {[
-                "Python", "JavaScript", "TypeScript", "React",
-                "Next.js", "Node.js", "FastAPI", "Django",
-                "PostgreSQL", "MongoDB", "TensorFlow", "PyTorch",
-                "Docker", "AWS", "Vercel", "Git",
-              ].map((tech, i) => (
-                <motion.div
-                  key={i}
-                  initial={{ opacity: 0, y: 10 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: i * 0.03 }}
-                  className="bg-white border border-stone-200 rounded-lg px-4 py-3 text-center"
-                >
-                  <span className="text-sm font-medium text-stone-700 font-handwriting">
-                    {tech}
-                  </span>
-                </motion.div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* MenteE Open Source Research */}
-        <section className="py-20 px-4 sm:px-6 lg:px-8">
+        {/* Research & AI Work */}
+        <section className="py-20 px-4 sm:px-6 lg:px-8 bg-white border-y border-stone-200">
           <div className="max-w-5xl mx-auto">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
@@ -569,231 +440,87 @@ const HomePage = () => {
               className="mb-12"
             >
               <p className="text-sm font-medium text-stone-400 mb-4 font-handwriting tracking-widest uppercase">
-                Open Source
+                Research & AI
               </p>
               <h2 className="text-3xl sm:text-4xl font-bold text-stone-900 font-heading mb-4">
-                My team builds AI from scratch.
+                I build AI models from scratch.
               </h2>
               <p className="text-stone-500 font-handwriting max-w-xl">
-                MenteE is our open-source research lab. We train embedding models from zero — no pretrained weights, no shortcuts. Everything is public, reproducible, and honest.
+                Open-source research lab. Trained embedding models and adaptive neural systems — published, reproducible, honest.
               </p>
             </motion.div>
 
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-              {/* mentee-embed card */}
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              {/* mentee-embed */}
               <motion.div
                 initial={{ opacity: 0, y: 15 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                className="bg-white border border-stone-200 rounded-lg p-8"
+                className="bg-stone-50 border border-stone-200 rounded-lg p-6"
               >
-                <p className="text-xs font-medium text-stone-400 font-handwriting tracking-wider uppercase mb-3">
-                  Research Lab
+                <div className="flex items-center justify-between mb-3">
+                  <h3 className="text-lg font-bold text-stone-900 font-heading">mentee-embed</h3>
+                  <span className="px-2 py-0.5 bg-stone-200 text-stone-600 text-xs rounded-full font-handwriting">41M params</span>
+                </div>
+                <p className="text-stone-500 font-handwriting text-sm leading-relaxed mb-4">
+                  Trilingual embedding model (Arabic, English, Urdu) trained entirely from scratch. Beats all-MiniLM-L6-v2 on retrieval benchmarks. Published on Zenodo.
                 </p>
-                <h3 className="text-xl font-bold text-stone-900 font-heading mb-3">
-                  mentee-embed
-                </h3>
-                <p className="text-stone-500 font-handwriting text-sm leading-relaxed mb-6">
-                  A compact multilingual embedding model trained from scratch for Arabic, English, and Urdu retrieval. ~41M parameters, 384-dimensional outputs. Built to study how far modern training recipes can be compressed when nothing is inherited from pretrained giants.
-                </p>
-                <div className="flex flex-wrap gap-2 mb-6">
-                  {["Python", "PyTorch", "Transformers", "Apache 2.0"].map((tag, i) => (
-                    <span key={i} className="px-3 py-1 bg-stone-100 text-stone-600 text-xs rounded-full font-handwriting">
+                <div className="flex flex-wrap gap-2 mb-4">
+                  {["PyTorch", "Transformers", "Arabic", "Urdu", "From Scratch"].map((tag, i) => (
+                    <span key={i} className="px-2 py-0.5 bg-white text-stone-600 text-xs rounded-full font-handwriting border border-stone-200">
                       {tag}
                     </span>
                   ))}
                 </div>
                 <div className="flex gap-4">
-                  <a
-                    href="https://github.com/MenteE-s/mentee-embeddings"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-sm font-medium text-stone-900 font-heading hover:text-stone-600 transition-colors"
-                  >
-                    GitHub →
-                  </a>
-                  <a
-                    href="https://huggingface.co/menteeai"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-sm font-medium text-stone-900 font-heading hover:text-stone-600 transition-colors"
-                  >
-                    Hugging Face →
-                  </a>
+                  <a href="https://doi.org/10.5281/zenodo.22087139" target="_blank" rel="noopener noreferrer" className="text-sm font-medium text-stone-900 font-heading hover:text-stone-600 transition-colors">Paper →</a>
+                  <a href="https://github.com/MenteE-s/mentee-embeddings" target="_blank" rel="noopener noreferrer" className="text-sm font-medium text-stone-900 font-heading hover:text-stone-600 transition-colors">Code →</a>
+                  <a href="https://huggingface.co/menteeai" target="_blank" rel="noopener noreferrer" className="text-sm font-medium text-stone-900 font-heading hover:text-stone-600 transition-colors">Models →</a>
                 </div>
               </motion.div>
 
-              {/* Why it matters */}
+              {/* ACP preprint */}
               <motion.div
                 initial={{ opacity: 0, y: 15 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: 0.1 }}
-                className="bg-white border border-stone-200 rounded-lg p-8"
+                className="bg-stone-50 border border-stone-200 rounded-lg p-6"
               >
-                <p className="text-xs font-medium text-stone-400 font-handwriting tracking-wider uppercase mb-3">
-                  Why It Matters
-                </p>
-                <h3 className="text-xl font-bold text-stone-900 font-heading mb-3">
-                  Real research, not marketing.
-                </h3>
-                <div className="space-y-4">
-                  {[
-                    { label: "Two-stage training", text: "MLM first, then contrastive — a cheap bootstrap that prevents representation collapse." },
-                    { label: "Low-resource first", text: "Urdu and Arabic treated as first-class languages, not afterthoughts bolted onto English." },
-                    { label: "Fully reproducible", text: "Every step from data to evaluation is open-sourced. Failures documented alongside wins." },
-                    { label: "Consumer hardware", text: "Trained on a single consumer GPU. No cluster needed to reproduce our results." },
-                  ].map((item, i) => (
-                    <div key={i} className="flex gap-3">
-                      <span className="text-stone-300 mt-0.5">—</span>
-                      <div>
-                        <p className="text-sm font-bold text-stone-900 font-heading">{item.label}</p>
-                        <p className="text-xs text-stone-500 font-handwriting leading-relaxed">{item.text}</p>
-                      </div>
-                    </div>
-                  ))}
+                <div className="flex items-center justify-between mb-3">
+                  <h3 className="text-lg font-bold text-stone-900 font-heading">Think While You Speak</h3>
+                  <span className="px-2 py-0.5 bg-emerald-50 text-emerald-700 text-xs rounded-full font-handwriting">Preprint</span>
                 </div>
-                <div className="mt-6">
-                  <a
-                    href="https://menteeai.org/research"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-sm font-medium text-stone-900 font-heading hover:text-stone-600 transition-colors"
-                  >
-                    Read the research →
-                  </a>
-                </div>
-              </motion.div>
-
-              {/* Publication card */}
-              <motion.div
-                initial={{ opacity: 0, y: 15 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: 0.2 }}
-                className="bg-white border border-stone-200 rounded-lg p-8"
-              >
-                <p className="text-xs font-medium text-stone-400 font-handwriting tracking-wider uppercase mb-3">
-                  Publication
-                </p>
-                <h3 className="text-lg font-bold text-stone-900 font-heading mb-3 leading-snug">
-                  mentee-embed: Training Competitive Multilingual Text Embeddings from Scratch
-                </h3>
                 <p className="text-stone-500 font-handwriting text-sm leading-relaxed mb-4">
-                  41M-parameter trilingual embedding model for Arabic, English, and Urdu — trained entirely from scratch. Achieves avg MRR@10 of 0.585, beating all-MiniLM-L6-v2 (0.396). Published on Zenodo under CC-BY 4.0.
+                  Adaptive computation in neural dialogue. Fast linear pathway by default, deliberate MLP gated by episodic memory when input is novel. 93.5% accuracy at 2/3 deliberation.
                 </p>
-                <div className="flex flex-wrap gap-2 mb-6">
-                  {["Arabic", "English", "Urdu", "Knowledge Distillation", "From Scratch"].map((tag, i) => (
-                    <span key={i} className="px-3 py-1 bg-stone-100 text-stone-600 text-xs rounded-full font-handwriting">
+                <div className="flex flex-wrap gap-2 mb-4">
+                  {["Adaptive Computation", "System 1/2", "Episodic Memory", "NumPy"].map((tag, i) => (
+                    <span key={i} className="px-2 py-0.5 bg-white text-stone-600 text-xs rounded-full font-handwriting border border-stone-200">
                       {tag}
                     </span>
                   ))}
                 </div>
                 <div className="flex gap-4">
-                  <a
-                    href="https://doi.org/10.5281/zenodo.22087139"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-sm font-medium text-stone-900 font-heading hover:text-stone-600 transition-colors"
-                  >
-                    Zenodo (DOI) →
-                  </a>
-                  <a
-                    href="https://github.com/MenteE-s/mentee-embeddings"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-sm font-medium text-stone-900 font-heading hover:text-stone-600 transition-colors"
-                  >
-                    Code →
-                  </a>
-                </div>
-              </motion.div>
-
-              {/* ACP preprint card */}
-              <motion.div
-                initial={{ opacity: 0, y: 15 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: 0.3 }}
-                className="bg-white border border-stone-200 rounded-lg p-8 md:col-span-3"
-              >
-                <div className="flex flex-wrap items-center gap-3 mb-3">
-                  <p className="text-xs font-medium text-stone-400 font-handwriting tracking-wider uppercase">
-                    New Preprint
-                  </p>
-                  <span className="px-2 py-0.5 bg-emerald-50 text-emerald-700 text-xs rounded-full font-handwriting">
-                    November 2026
-                  </span>
-                </div>
-                <h3 className="text-lg font-bold text-stone-900 font-heading mb-3 leading-snug">
-                  Think While You Speak: Adaptive Computational Effort in Neural Dialogue Systems
-                </h3>
-                <p className="text-stone-500 font-handwriting text-sm leading-relaxed mb-4">
-                  A fast linear pathway answers by default, and a monitor checks the input against a small episodic memory, gating a deliberate MLP when the input is novel. Across 10 seeds it deliberates on 2.8% of easy inputs and 99.2% of hard ones, reaching 93.5% accuracy at two-thirds of the deliberation. Removing the memory feature drops accuracy to 73.7%, so the memory is doing real work. Pure NumPy, CPU only, gradients verified.
-                </p>
-                <div className="flex flex-wrap gap-2 mb-6">
-                  {["Adaptive Computation", "System 1 / System 2", "Episodic Memory", "Routing", "NumPy"].map((tag, i) => (
-                    <span key={i} className="px-3 py-1 bg-stone-100 text-stone-600 text-xs rounded-full font-handwriting">
-                      {tag}
-                    </span>
-                  ))}
-                </div>
-                <div className="flex gap-4">
-                  <a
-                    href="https://doi.org/10.5281/zenodo.24353178"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-sm font-medium text-stone-900 font-heading hover:text-stone-600 transition-colors"
-                  >
-                    Zenodo (DOI) →
-                  </a>
-                  <a
-                    href="https://github.com/MenteE-s/adaptive-cognitive-processing"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-sm font-medium text-stone-900 font-heading hover:text-stone-600 transition-colors"
-                  >
-                    Code →
-                  </a>
+                  <a href="https://doi.org/10.5281/zenodo.24353178" target="_blank" rel="noopener noreferrer" className="text-sm font-medium text-stone-900 font-heading hover:text-stone-600 transition-colors">Paper →</a>
+                  <a href="https://github.com/MenteE-s/adaptive-cognitive-processing" target="_blank" rel="noopener noreferrer" className="text-sm font-medium text-stone-900 font-heading hover:text-stone-600 transition-colors">Code →</a>
                 </div>
               </motion.div>
             </div>
-          </div>
-        </section>
 
-        {/* FAQ Section */}
-        <section className="py-20 px-4 sm:px-6 lg:px-8">
-          <div className="max-w-3xl mx-auto">
             <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
+              initial={{ opacity: 0 }}
+              whileInView={{ opacity: 1 }}
               viewport={{ once: true }}
-              className="mb-12"
+              className="mt-8 text-center"
             >
-              <p className="text-sm font-medium text-stone-400 mb-4 font-handwriting tracking-widest uppercase">
-                FAQ
-              </p>
-              <h2 className="text-3xl sm:text-4xl font-bold text-stone-900 font-heading mb-4">
-                Questions founders ask me.
-              </h2>
-              <p className="text-stone-500 font-handwriting">
-                Honest answers. No sales fluff.
-              </p>
+              <a href="https://menteeai.org/research" target="_blank" rel="noopener noreferrer" className="text-stone-900 font-bold font-heading inline-block">
+                Read all research →
+              </a>
             </motion.div>
-
-            <div className="bg-white border border-stone-200 rounded-lg px-6">
-              {FAQ_DATA.map((item, index) => (
-                <FAQItem
-                  key={index}
-                  item={item}
-                  index={index}
-                  isOpen={openFaqIndex === index}
-                  toggleOpen={() => setOpenFaqIndex(openFaqIndex === index ? null : index)}
-                />
-              ))}
-            </div>
           </div>
         </section>
+
 
         {/* CTA */}
         <CTASection
