@@ -1,38 +1,3 @@
-/* Full moon face cursor */
-body.moon-full,
-body.moon-full * {
-  cursor: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMiIgaGVpZ2h0PSIzMiIgdmlld0JveD0iMCAwIDMyIDMyIj48dGV4dCB4PSIyIiB5PSIyNiIgZm9udC1zaXplPSIyNCI+8J+MnTwvdGV4dD48L3N2Zz4=")
-      6 6,
-    auto !important;
-}
-
-/* New moon face cursor */
-body.moon-new,
-body.moon-new * {
-  cursor: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMiIgaGVpZ2h0PSIzMiIgdmlld0JveD0iMCAwIDMyIDMyIj48dGV4dCB4PSIyIiB5PSIyNiIgZm9udC1zaXplPSIyNCI+8J+MmjwvdGV4dD48L3N2Zz4=")
-      6 6,
-    auto !important;
-}
-
-/* Pointer variants for clickable elements */
-body.moon-full a,
-body.moon-full button,
-body.moon-full [role="button"],
-body.moon-full .cursor-pointer {
-  cursor: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMiIgaGVpZ2h0PSIzMiIgdmlld0JveD0iMCAwIDMyIDMyIj48dGV4dCB4PSIyIiB5PSIyNiIgZm9udC1zaXplPSIyNCI+8J+MnTwvdGV4dD48L3N2Zz4=")
-      6 6,
-    pointer !important;
-}
-
-body.moon-new a,
-body.moon-new button,
-body.moon-new [role="button"],
-body.moon-new .cursor-pointer {
-  cursor: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMiIgaGVpZ2h0PSIzMiIgdmlld0JveD0iMCAwIDMyIDMyIj48dGV4dCB4PSIyIiB5PSIyNiIgZm9udC1zaXplPSIyNCI+8J+MmjwvdGV4dD48L3N2Zz4=")
-      6 6,
-    pointer !important;
-}
-
 /* Text cursor for inputs */
 input,
 textarea,

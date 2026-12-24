@@ -4,7 +4,7 @@ import GoogleAnalytics from "./components/GoogleAnalytics";
 import ScrollToTop from "./components/ScrollToTop";
 import Layout from "./components/Layout";
 import Navbar from "./components/Navbar";
-import Signature from "./components/Signature";
+
 import Footer from "./components/Footer";
 import HomePage from "./components/HomePage";
 import About from "./components/About";
@@ -24,14 +24,12 @@ import Blogs from "./components/Blogs";
 import BlogDetail from "./components/BlogDetail";
 import NotFound from "./components/NotFound";
 import { ThemeProvider } from "./context/ThemeContext";
-import CursorMoon from "./components/CursorMoon";
 import "./App.css";
 import "./styles/global.css";
 
 function App() {
   return (
     <ThemeProvider>
-      <CursorMoon />
       <Router>
         <ScrollToTop />
         <Routes>
@@ -63,7 +61,6 @@ function App() {
                       <Route path="*" element={<NotFound />} />
                     </Routes>
                   </main>
-                  <Signature />
                   <Footer />
                 </Layout>
                 <AnimatedPatterns />

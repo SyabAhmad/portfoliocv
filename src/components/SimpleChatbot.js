@@ -1,6 +1,6 @@
 import React, { useState, useRef, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { X, Send } from "lucide-react";
+import { X, Send, MessageCircle } from "lucide-react";
 import { useLocation } from "react-router-dom";
 import { getSimpleResponse } from "../utils/simpleGroqService";
 
@@ -89,7 +89,7 @@ const SimpleChatbot = () => {
               onClick={() => setIsOpen(true)}
               className="w-12 h-12 bg-stone-900 hover:bg-stone-800 rounded-full flex items-center justify-center shadow-xl transition-colors"
             >
-              <span className="text-xl">🌙</span>
+              <MessageCircle size={20} className="text-white" />
             </motion.button>
           ) : (
             /* Expanded: Search bar */
@@ -106,7 +106,7 @@ const SimpleChatbot = () => {
                 onClick={() => { setIsOpen(false); setCurrentResponse(null); }}
                 className="w-8 h-8 bg-stone-100 hover:bg-stone-200 rounded-full flex items-center justify-center flex-shrink-0 transition-colors"
               >
-                <span className="text-sm">🌙</span>
+                <MessageCircle size={14} className="text-stone-600" />
               </button>
 
               {/* Input */}
@@ -160,7 +160,7 @@ const SimpleChatbot = () => {
               onClick={() => setIsOpen(true)}
               className="w-11 h-11 bg-stone-900 hover:bg-stone-800 rounded-full flex items-center justify-center shadow-xl"
             >
-              <span className="text-lg">🌙</span>
+              <MessageCircle size={18} className="text-white" />
             </motion.button>
           ) : (
             <motion.div
@@ -175,7 +175,7 @@ const SimpleChatbot = () => {
                 onClick={() => { setIsOpen(false); setCurrentResponse(null); }}
                 className="w-8 h-8 bg-stone-100 hover:bg-stone-200 rounded-full flex items-center justify-center flex-shrink-0"
               >
-                <span className="text-sm">🌙</span>
+                <MessageCircle size={14} className="text-stone-600" />
               </button>
               <input
                 ref={inputRef}
@@ -217,7 +217,7 @@ const SimpleChatbot = () => {
             <div className="bg-white rounded-2xl shadow-2xl border border-stone-200 overflow-hidden h-full flex flex-col">
               <div className="bg-stone-50 px-4 py-3 border-b border-stone-200 flex justify-between items-center flex-shrink-0">
                 <h3 className="font-bold text-stone-800 flex items-center gap-2 text-sm font-heading">
-                  <span className="text-base">🌙</span>
+                  <MessageCircle size={16} className="text-stone-600" />
                   AI Assistant
                   <span className="text-[10px] bg-purple-100 text-purple-600 px-2 py-0.5 rounded-full font-handwriting">
                     {currentResponse.page}

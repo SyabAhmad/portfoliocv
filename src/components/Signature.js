@@ -83,17 +83,6 @@ const Signature = () => {
           <span>👀</span>
         </motion.h2>
 
-        {/* Tagline */}
-        <motion.p
-          className="mt-6 text-lg md:text-2xl text-stone-400 font-light tracking-[0.4em] uppercase"
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.8 }}
-          viewport={{ once: true }}
-        >
-          Building digital experiences that matter
-        </motion.p>
-
         {/* Decorative elements */}
         <motion.div
           className="flex justify-center gap-3 mt-8"
